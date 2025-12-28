@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="clip0_23_5">
+      <rect width="156" height="50" fill="white"/>
+    </clipPath>
+    <linearGradient gradientUnits="userSpaceOnUse" x1="40.282" y1="-0.332" x2="40.282" y2="49.668" id="gradient-0" gradientTransform="matrix(0.580161, -0.012765, 0.005784, 0.330983, -7.981447, 22.227874)">
+      <stop offset="0" style="stop-color: rgb(241, 122, 24);"/>
+      <stop offset="1" style="stop-color: rgb(55.159% 24.222% 0%)"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#clip0_23_5)" transform="matrix(1, 0, 0, 1, 26.960598, 25)">
+    <rect width="29.015" height="32.559" rx="25" x="1.169" style="fill: url('#gradient-0');" y="5.593"/>
+    <text style="white-space: pre; fill: rgb(51, 51, 51); font-family: Arial, sans-serif; font-size: 4.7px;" x="89.817" y="24.336" transform="matrix(3.768385, 0, 0, 4.58748, -306.95282, -80.169968)">BUP</text>
+    <text style="white-space: pre; fill: rgb(51, 51, 51); font-family: Arial, sans-serif; font-size: 4.7px;" x="32.674" y="23.339" transform="matrix(4.922217, 0, 0, 5.88117, -152.449142, -105.470901)">S</text>
+  </g>
+</svg>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lecture Videos</title>
+  <link rel="shortcut icon" href="pcc.png" type="image/svg+xml">
+
+  <!-- 
+    - custom css link
+  -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- 
+    - google font link
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700;800&family=Poppins:wght@400;500&display=swap"
+    rel="stylesheet">
+
+    <style>
+          body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+    }
+    h1{
+        color: white;
+    }
+    .container2{
+        margin-top: 100px;
+        text-align: center;
+    }
+    label {
+      font-size: 1.5em;
+      margin-bottom: 10px;
+    }
+    select {
+      padding: 10px;
+      font-size: 1em;
+      margin-bottom: 30px;
+    }
+    #btn {
+      width: 300px;
+      height: 50px;
+      font-size: 1.3em;
+      background-color: hsl(19, 84%, 51%);
+      color: white;
+      border: none;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+      #btn:hover{
+        font-size: 1.4em;
+        transition:ease 0.4s;
+        background-color: rgb(243, 135, 12);
+      }
+      .profile {
+              border-radius: 50%; /* Create a circular shape */
+              overflow: hidden;
+              width: 40px;
+              height: 40px;
+          }
+  
+          .profile img {
+              max-width: 100%;
+          }
+          
+
+
+             
+    </style>
+ 
+</head>
+<body>
+  <header class="header" data-header>
+    <div class="container">
+
+      <a href="#" class="logo">
+        <img src="pcc.png" width="162" height="50" alt="EduWeb logo">
+      </a>
+
+      <nav class="navbar" data-navbar>
+
+        <div class="wrapper">
+          <a href="#" class="logo">
+            <img src="pcc.png" width="162" height="50" alt="EduWeb logo">
+          </a>
+
+          <button class="nav-close-btn" aria-label="close menu" data-nav-toggler>
+            <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
+          </button>
+        </div>
+
+        <ul class="navbar-list">
+
+          <li class="navbar-item">
+            <a href="#home" class="navbar-link" data-nav-link>Home</a>
+          </li>
+
+          <li class="navbar-item">
+            <a href="#about" class="navbar-link" data-nav-link>About</a>
+          </li>
+
+          <li class="navbar-item">
+            <a href="#courses" class="navbar-link" data-nav-link>Courses</a>
+          </li>
+          <li class="navbar-item">
+          </li>
+          <a href="#footer" class="navbar-link" data-nav-link>Contact</a>
+
+        </ul>
+
+      </nav>
+
+      <div class="header-actions">
+
+        
+          
+        <div class="profile">
+          <a href="#">
+            <img src="male-icon.svg" alt="Profile Image">
+        </a>
+        </div>
+        
+
+        <button class="header-action-btn" aria-label="open menu" data-nav-toggler>
+          <ion-icon name="menu-outline" aria-hidden="true"></ion-icon>
+        </button>
+
+      </div>
+
+      <div class="overlay" data-nav-toggler data-overlay></div>
+
+    </div>
+  </header>
+        <!--Syllabus-->
+       <div class="container2">    
+        <h1>Syllabus Viewer</h1>
+
+        <label for="subject">Select Subject </label>
+        <select id="subject">
+          <option value="python">Python</option>
+          <option value="testing">Software Testing</option>
+          <option value="rdbms">RDBMS</option>
+          <!-- Add more subjects as needed -->
+        </select>
+      
+        <button id="btn" onclick="openPDF()">Submit</button>
+       </div>
+      
+        <iframe id="pdfViewer" frameborder="0"></iframe>
+
+
+
+  <footer>
+    <div class="footer-bottom">
+      <div class="container">
+
+        <p class="copyright">
+          Copyright 2025 All Rights Reserved by <a href="#" class="copyright-link">Innov8rs.</a>
+        </p>
+
+      </div>
+    </div>
+
+  </footer>
+  
+
+  <!-- 
+    - #BACK TO TOP
+  -->
+
+  <a href="#top" class="back-top-btn" aria-label="back top top" data-back-top-btn>
+    <ion-icon name="chevron-up" aria-hidden="true"></ion-icon>
+  </a>
+
+
+  <!-- 
+    - custom js link
+  -->
+  <script src="script.js" defer></script>
+
+  <!-- 
+    - ionicon link
+  -->
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+
+  <script>
+    // PDF URLs based on subjects
+    var pdfUrls = {
+      python: 'python.pdf',
+      testing: 'testing.pdf',
+      rdbms: 'rdbms.pdf'
+      // Add more subjects and their PDF URLs as needed
+    };
+
+    function openPDF() {
+      // Get the subject dropdown
+      var subjectDropdown = document.getElementById('subject');
+
+      // Get selected subject
+      var selectedSubject = subjectDropdown.value;
+
+      // Get the PDF URL based on the selected subject
+      var pdfUrl = pdfUrls[selectedSubject];
+
+      // Open the PDF in a new tab
+      window.open(pdfUrl, '_blank');
+    }
+  </script>
+
+
+
+</body>
+</html>

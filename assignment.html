@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lecture Videos</title>
+    <link rel="shortcut icon" href="pcc.png" type="image/svg+xml">
+
+    <!-- custom css link -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- google font link -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700;800&family=Poppins:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            text-align: center;
+            padding: 20px;
+        }
+
+        #upload-form {
+            max-width: 600px;
+            margin: 20px auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin-top: 100px;
+            display: flex;
+            align-items: center;
+            /* Align items vertically in the center */
+            justify-content: space-between;
+            /* Distribute space evenly */
+        }
+
+        #subject-select,
+        #file-input {
+            width: 100%;
+            margin-bottom: 15px;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        #submit-btn {
+            background-color: hsl(19, 84%, 51%);
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        #output,
+        #subject-info {
+            margin-top: 20px;
+        }
+
+        .profile {
+            border-radius: 50%;
+            /* Create a circular shape */
+            overflow: hidden;
+            width: 40px;
+            height: 40px;
+        }
+
+        .profile img {
+            max-width: 100%;
+        }
+
+        .quiz-links {
+            text-align: left;
+            /* Align quiz links to the left */
+            margin-left: 20px;
+            /* Add some spacing between the upload form and the quiz links */
+        }
+
+        .quiz-links p {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .quiz-links a {
+            display: block;
+            margin-bottom: 5px;
+            color: #007bff;
+            /* Link color */
+            text-decoration: none;
+        }
+
+        .quiz-links a:hover {
+            text-decoration: underline;
+        }
+
+        .form-column {
+            flex: 1;
+            /* Takes up remaining space */
+            margin-right: 20px;
+            /* Adds space to the right of the form */
+        }
+
+        .quizzes-column {
+            flex-basis: 200px;
+            /* Set a fixed width for the quizzes column */
+            text-align: left;
+            /* Align text to the left */
+        }
+    </style>
+
+</head>
+
+<body>
+    <header class="header" data-header>
+        <div class="container">
+
+            <a href="pcc.png" class="logo">
+                <img src="pcc.png" width="162" height="50" alt="OLMS logo">
+            </a>
+
+            <nav class="navbar" data-navbar>
+
+                <div class="wrapper">
+                    <a href="pcc.png" class="logo">
+                        <img src="pcc.png" width="162" height="50" alt="EduWeb logo">
+                    </a>
+
+                    <button class="nav-close-btn" aria-label="close menu" data-nav-toggler>
+                        <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
+                    </button>
+                </div>
+
+                <ul class="navbar-list">
+
+                    <li class="navbar-item">
+                        <a href="home" class="navbar-link" data-nav-link>Home</a>
+                    </li>
+
+                    <li class="navbar-item">
+                        <a href="about" class="navbar-link" data-nav-link>About</a>
+                    </li>
+
+                    <li class="navbar-item">
+                        <a href="courses" class="navbar-link" data-nav-link>Courses</a>
+                    </li>
+                    <li class="navbar-item">
+                    </li>
+                    <a href="footer" class="navbar-link" data-nav-link>Contact</a>
+
+                </ul>
+
+            </nav>
+
+            <div class="header-actions">
+
+                <div class="profile">
+                    <a href="male-icon.svg">
+                        <img src="male-icon.svg" alt="Profile Image">
+                    </a>
+                </div>
+
+                <button class="header-action-btn" aria-label="open menu" data-nav-toggler>
+                    <ion-icon name="menu-outline" aria-hidden="true"></ion-icon>
+                </button>
+
+            </div>
+
+            <div class="overlay" data-nav-toggler data-overlay></div>
+
+        </div>
+    </header>
+
+    <div id="upload-form">
+        <div class="form-column">
+            <h2>Assignment Upload</h2>
+            <form id="assignment-form" action="" netlify>
+                <label for="subject-select">Select Subject:</label>
+                <select id="subject-select" required>
+                    <option value="Python">Python</option>
+                    <option value="Software Testing">Software Testing</option>
+                    <option value="RDBMS">RDBMS</option>
+                </select>
+                <br>
+                <label for="file-input">Choose PDF file:</label>
+                <input type="file" id="file-input" accept=".pdf" required>
+                <br>
+                <button type="button" id="submit-btn" onclick="uploadFile()">Upload</button>
+            </form>
+            <div id="output"></div>
+            <div id="subject-info"></div>
+        </div>
+
+        <div class="quizzes-column">
+            <div class="quiz-links">
+                <p>***Quizzes***</p>
+                <a href="https://forms.gle/6A7GydBexMuwf6cr8">Python Quiz 1</a>
+                <a href="https://test.sanfoundry.com/python-online-test-basic-1/">Python Quiz 2</a>
+                <a href="https://www.w3schools.com/quiztest/quiztest.asp?qtest=PYTHON">Python Quiz 3</a>
+                <a href="#">Software Testing Quiz 1</a>
+                <a href="#">Software Testing Quiz 2</a>
+                <a href="#">RDBMS Quiz 1</a>
+                <a href="#">RDBMS Quiz 2</a>
+                <a href="#">RDBMS Quiz 3</a>
+                <!-- Add the rest of your quiz links here -->
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-bottom">
+            <div class="container">
+
+                <p class="copyright">
+                    Copyright 2025 All Rights Reserved by <a href="#" class="copyright-link">The Innov8rs.</a>
+                </p>
+
+            </div>
+        </div>
+    </footer>
+
+    <!-- back to top -->
+    <a href="#top" class="back-top-btn" aria-label="back top top" data-back-top-btn>
+        <ion-icon name="chevron-up" aria-hidden="true"></ion-icon>
+    </a>
+
+    <!-- custom js link -->
+    <script src="./assets/js/script.js" defer></script>
+
+    <!-- ionicon link -->
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+    <script>
+        function uploadFile() {
+            var fileInput = document.getElementById('file-input');
+            var subjectSelect = document.getElementById('subject-select');
+            var outputDiv = document.getElementById('output');
+            var subjectInfoDiv = document.getElementById('subject-info');
+
+            if (fileInput.files.length > 0) {
+                var fileName = fileInput.files[0].name;
+                outputDiv.innerHTML = '<p>File uploaded successfully:</p><p>' + fileName + '</p>';
+                // Display subject-specific information
+                var selectedSubject = subjectSelect.value.toUpperCase();
+                subjectInfoDiv.innerHTML = '<p>Your ' + selectedSubject + ' Assignment uploaded succesfully.</p>';
+            } else {
+                outputDiv.innerHTML = '<p>Please choose a valid PDF file.</p>';
+                subjectInfoDiv.innerHTML = '';
+            }
+        }
+    </script>
+</body>
+
+</html>

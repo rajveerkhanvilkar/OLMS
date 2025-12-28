@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lecture Videos</title>
+  <link rel="shortcut icon" href="pcc.png" type="image/svg+xml">
+
+  <!-- 
+    - custom css link
+  -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- 
+    - google font link
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700;800&family=Poppins:wght@400;500&display=swap"
+    rel="stylesheet">
+
+    <style>
+      /* Add your styles here */
+      body {
+        font-family: Arial, sans-serif;
+        display: block;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+      }
+      form {
+        max-width: 400px;
+        margin: 100px auto;
+        width: 80%;
+      }
+      label {
+        padding-right: 200px;
+        font-size: 5vh;
+        letter-spacing: 4px;
+        font-weight: 600;
+  
+      }
+      
+      select, button{
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 30px;
+      }
+      #btn {
+        background-color: hsl(19, 84%, 51%);
+        color: #fff;
+        cursor: pointer;
+        border-color: rgb(255, 255, 255);
+        letter-spacing: 2px;
+        font-size: 20px;  
+      }
+      #btn:hover{
+        font-size: 22px;
+        transition:ease 0.4s;
+        background-color: rgb(243, 135, 12);
+      }
+      #videos {
+        margin: 20px auto;
+        text-align: center;
+      }
+      iframe {
+        width: 80%;
+        height: 500px;
+      }
+      .profile {
+              border-radius: 50%; /* Create a circular shape */
+              overflow: hidden;
+              width: 40px;
+              height: 40px;
+          }
+  
+          .profile img {
+              max-width: 100%;
+          }
+          
+
+
+             
+    </style>
+ 
+</head>
+<body>
+  <header class="header" data-header>
+    <div class="container">
+
+      <a href="#" class="logo">
+        <img src="pcc.png" width="162" height="50" alt="EduWeb logo">
+      </a>
+
+      <nav class="navbar" data-navbar>
+
+        <div class="wrapper">
+          <a href="#" class="logo">
+            <img src="pcc.png" width="162" height="50" alt="EduWeb logo">
+          </a>
+
+          <button class="nav-close-btn" aria-label="close menu" data-nav-toggler>
+            <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
+          </button>
+        </div>
+
+        <ul class="navbar-list">
+
+          <li class="navbar-item">
+            <a href="#home" class="navbar-link" data-nav-link>Home</a>
+          </li>
+
+          <li class="navbar-item">
+            <a href="#about" class="navbar-link" data-nav-link>About</a>
+          </li>
+
+          <li class="navbar-item">
+            <a href="#courses" class="navbar-link" data-nav-link>Courses</a>
+          </li>
+          <li class="navbar-item">
+          </li>
+          <a href="#footer" class="navbar-link" data-nav-link>Contact</a>
+
+        </ul>
+
+      </nav>
+
+      <div class="header-actions">
+
+        
+          
+        <div class="profile">
+          <a href="#">
+            <img src="male-icon.svg" alt="Profile Image">
+        </a>
+        </div>
+        
+
+        <button class="header-action-btn" aria-label="open menu" data-nav-toggler>
+          <ion-icon name="menu-outline" aria-hidden="true"></ion-icon>
+        </button>
+
+      </div>
+
+      <div class="overlay" data-nav-toggler data-overlay></div>
+
+    </div>
+  </header>
+        <!--Form-->
+                  <form id="inputForm">
+                    <label for="subject">Subject</label>
+                    <select id="subject" name="subject" onchange="updateFacultyOptions()" required>
+                      <option value="python">Python</option>
+                      <option value="testing">Software Testing</option>
+                      <option value="rdbms">RDBMS</option>
+                      <!-- Add more subjects as needed -->
+                    </select>
+                
+                    <label for="faculty">Faculty</label>
+                    <select id="faculty" name="faculty" required>
+                      <!-- Faculty options will be dynamically updated -->
+                    </select>
+                
+                    <button type="button" id="btn" onclick="submitForm()">SUBMIT</button>
+                  </form>
+                
+                
+            
+
+
+      <div id="videos">
+        <!-- Video elements will be added here dynamically -->
+      </div>
+
+
+
+
+  <footer>
+    <div class="footer-bottom">
+      <div class="container">
+
+        <p class="copyright">
+          Copyright 2025 All Rights Reserved by <a href="#" class="copyright-link">Innov8rs.</a>
+        </p>
+
+      </div>
+    </div>
+
+  </footer>
+  
+
+  <!-- 
+    - #BACK TO TOP
+  -->
+
+  <a href="#top" class="back-top-btn" aria-label="back top top" data-back-top-btn>
+    <ion-icon name="chevron-up" aria-hidden="true"></ion-icon>
+  </a>
+
+
+  <!-- 
+    - custom js link
+  -->
+  <script src="script.js" defer></script>
+
+  <!-- 
+    - ionicon link
+  -->
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+
+
+  <script>
+    // Updated faculty data based on the new subjects
+    var facultyData = {
+      python: ['Shruti', 'Pallavi'],
+      testing: ['Varsha', 'Savita'],
+      rdbms: ['Rashmi', 'Prachi']
+    };
+
+    function updateFacultyOptions() {
+      // Get the subject dropdown
+      var subjectDropdown = document.getElementById('subject');
+      // Get the faculty dropdown
+      var facultyDropdown = document.getElementById('faculty');
+
+      // Clear previous faculty options
+      facultyDropdown.innerHTML = '';
+
+      // Get selected subject
+      var selectedSubject = subjectDropdown.value;
+
+      // Populate faculty options based on the selected subject
+      facultyData[selectedSubject].forEach(function(faculty) {
+        var option = document.createElement('option');
+        option.value = faculty;
+        option.text = faculty;
+        facultyDropdown.add(option);
+      });
+    }
+
+    function submitForm() {
+      // Get user inputs
+      var subject = document.getElementById('subject').value;
+      var faculty = document.getElementById('faculty').value;
+
+      // Get the videos container
+      var videosContainer = document.getElementById('videos');
+
+      // Clear previous content
+      videosContainer.innerHTML = '';
+
+      // Display videos based on subject and faculty
+      if (subject === 'python' && faculty === 'Shruti') {
+        // Display Shruti's Python video
+        videosContainer.innerHTML = '<iframe width="560" height="315" src="https://www.youtube.com/embed/qvC0U7ri8og?si=1SBaY6Lk34u7jtIx" allowfullscreen></iframe>';
+      } else if (subject === 'python' && faculty === 'Pallavi') {
+        // Display Pallavi's Python video
+        videosContainer.innerHTML = '<iframe width="560" height="315" src="https://www.youtube.com/embed/xMTBi4Q0cHw?si=vD9qsIWhlnHgkfOS" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
+      } else if (subject === 'testing' && faculty === 'Varsha') {
+        // Display Varsha's Testing video
+        videosContainer.innerHTML = '<iframe width="560" height="315" src="https://www.youtube.com/embed/sO8eGL6SFsA?si=1yLRMzqdRP6bYM41" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
+      } else if (subject === 'testing' && faculty === 'Savita') {
+        // Display Savita's Testing video
+        videosContainer.innerHTML = '<iframe width="560" height="315" src="https://www.youtube.com/embed/ILkT_HV9DVU?si=MGNqJfxJY-TA4tFn" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
+      } else if (subject === 'rdbms' && faculty === 'Rashmi') {
+        // Display Rashmi's RDBMS video
+        videosContainer.innerHTML = '<iframe width="560" height="315" src="https://www.youtube.com/embed/RkEVbs4-W_s?si=9_ooMWoMefpTNy6d" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
+      } else if (subject === 'rdbms' && faculty === 'Prachi') {
+        // Display Prachi's RDBMS video
+        videosContainer.innerHTML = '<iframe width="560" height="315" src="https://www.youtube.com/embed/mqprM5YUdpk?si=LE_UrhDnrFjxkTrC" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
+      }
+      // Add more conditions for other subjects and faculties
+
+      // Default message if faculty is not recognized
+      if (videosContainer.innerHTML === '') {
+        videosContainer.innerHTML = `<p>Videos for Subject: ${subject}, Faculty: ${faculty} will be displayed here.</p>`;
+      }
+    }
+
+    // Initial update of faculty options
+    updateFacultyOptions();
+  </script>
+
+</body>
+</html>

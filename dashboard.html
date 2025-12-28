@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OLMS - Pimpri Chinchwad College Of Engineering</title>
+  <meta name="title" content="Pccoer - The Best Program to Enroll for Exchange">
+  <meta name="description" content="This is an education html template made by codewithsadee">
+  <link rel="shortcut icon" href="pcc.png" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700;800&family=Poppins:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="preload" as="image" href="hero-bg.svg">
+  <link rel="preload" as="image" href="hero-banner-1.jpg">
+  <link rel="preload" as="image" href="hero-banner-2.jpg">
+  <link rel="preload" as="image" href="hero-shape-1.svg">
+  <link rel="preload" as="image" href="hero-shape-2.png">
+  <style>
+    .profile {
+      border-radius: 50%;
+      overflow: hidden;
+      width: 40px;
+      height: 40px;
+      transition: transform 0.3s ease;
+    }
+
+    .profile:hover {
+      transform: scale(1.1);
+    }
+
+    .profile img {
+      max-width: 100%;
+      border-radius: 50%;
+    }
+
+    .card-badge {
+      font-size: 16px;
+      transition: font-size 0.3s ease, color 0.3s ease;
+    }
+
+    .card-badge:hover {
+      font-size: 20px;
+      cursor: pointer;
+      color: #00bcd4;
+    }
+
+    /* Neon glow effect for category cards */
+    .category-card {
+      border: 2px solid transparent;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .category-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .category-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, #03a9f4, #f441a5, #ffeb3b, #03a9f4);
+      z-index: -1;
+      background-size: 400% 400%;
+      animation: glowing 20s linear infinite;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .category-card:hover::before {
+      opacity: 1;
+    }
+
+    @keyframes glowing {
+      0% {
+        background-position: 0 0;
+      }
+
+      50% {
+        background-position: 400% 0;
+      }
+
+      100% {
+        background-position: 0 0;
+      }
+    }
+
+    /* White background for the entire body */
+    body {
+      background-color: white;
+    }
+
+    /* Back to top button animation */
+    .back-top-btn {
+      background-color: #ff9800;
+      /* A vibrant orange */
+      color: white;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+      }
+
+      50% {
+        transform: scale(1.1);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      }
+
+      100% {
+        transform: scale(1);
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+      }
+    }
+  </style>
+</head>
+
+<body id="top">
+  <header class="header" data-header>
+    <div class="container">
+      <a href="#" class="logo">
+        <img src="pcc.png" width="162" height="50" alt="EduWeb logo">
+      </a>
+      <nav class="navbar" data-navbar>
+        <div class="wrapper">
+          <a href="#" class="logo">
+            <img src="pcc.png" width="162" height="50" alt="EduWeb logo">
+          </a>
+          <button class="nav-close-btn" aria-label="close menu" data-nav-toggler>
+            <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
+          </button>
+        </div>
+        <ul class="navbar-list">
+          <li class="navbar-item">
+            <a href="#home" class="navbar-link" data-nav-link>Home</a>
+          </li>
+          <li class="navbar-item">
+            <a href="#" class="navbar-link" data-nav-link>About</a>
+          </li>
+          <li class="navbar-item">
+            <a href="#courses" class="navbar-link" data-nav-link>Courses</a>
+          </li>
+          <li class="navbar-item">
+          </li>
+          <a href="#footer" class="navbar-link" data-nav-link>Contact</a>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <div class="profile">
+          <a href="#">
+            <img src="male-icon.svg" alt="Profile Image">
+          </a>
+        </div>
+        <button class="header-action-btn" aria-label="open menu" data-nav-toggler>
+          <ion-icon name="menu-outline" aria-hidden="true"></ion-icon>
+        </button>
+      </div>
+      <div class="overlay" data-nav-toggler data-overlay></div>
+    </div>
+  </header>
+  <section class="section category" aria-label="category">
+    <div class="container">
+      <p class="section-subtitle">Online Learning Platform</p>
+      <h2 class="h2 section-title">
+        <span class="span">Welcome</span> Students !
+      </h2>
+      <p class="section-text">
+        Here we upload all Engineering Material for Free..!!!
+      </p>
+      <ul class="grid-list">
+        <li>
+          <div class="category-card" style="--color: 180, 75%, 41%">
+            <div class="card-icon">
+              <img src="live-video-stream-icon.svg" width="40" height="40" loading="lazy"
+                alt="Online Degree Programs" class="img">
+            </div>
+            <h3 class="h3">
+              <a href="lecture1.html" class="card-title">LECTURES</a>
+            </h3>
+            <p class="card-text">
+              Genuine & Trusted
+            </p>
+            <a href="lecture1.html"><span class="card-badge">Click Here</span></a>
+          </div>
+        </li>
+        <li>
+          <div class="category-card" style="--color: 351, 83%, 61%">
+            <div class="card-icon">
+              <img src="syllabus-icon.svg" width="40" height="40" loading="lazy" alt="Non-Degree Programs"
+                class="img">
+            </div>
+            <h3 class="h3">
+              <a href="syllabus1.html" class="card-title">SYLLABUS</a>
+            </h3>
+            <p class="card-text">
+              Genuine & Trusted
+            </p>
+            <a href="syllabus1.html"><span class="card-badge">Click Here</span></a>
+          </div>
+        </li>
+        <li>
+          <div class="category-card" style="--color: 229, 75%, 58%">
+            <div class="card-icon">
+              <img src="category-3.svg" width="40" height="40" loading="lazy" alt="Off-Campus Programs" class="img">
+            </div>
+            <h3 class="h3">
+              <a href="notes1.html" class="card-title">NOTES</a>
+            </h3>
+            <p class="card-text">
+              Genuine & Trusted
+            </p>
+            <a href="notes1.html"><span class="card-badge">Click Here</span></a>
+          </div>
+        </li>
+        <li>
+          <div class="category-card" style="--color: 42, 94%, 55%">
+            <div class="card-icon">
+              <img src="notebook-pen-icon.svg" width="40" height="40" loading="lazy"
+                alt="Hybrid Distance Programs" class="img">
+            </div>
+            <h3 class="h3">
+              <a href="assignment.html" class="card-title">ASSIGNMENTS</a>
+            </h3>
+            <p class="card-text">
+              Genuine & Trusted
+            </p>
+            <a href="assignment.html"><span class="card-badge">Click Here</span></a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+  <footer id="footer" style="background-image: url('footer-bg.png')">
+    <div class="footer-top section">
+      <div class="container grid-list">
+        <div class="footer-brand">
+          <a href="#" class="logo">
+            <img src="pcc.png" width="162" height="50" alt="OLMS">
+          </a>
+          <p class="footer-brand-text">
+            Best Online Learning Platform
+          </p>
+          <div class="wrapper">
+            <span class="span">Add:</span>
+            <address class="address">Near Sb patil school ravet,Pcmc.</address>
+          </div>
+          <div class="wrapper">
+            <span class="span">Call:</span>
+            <a href="tel:+91 99550-39090" class="footer-link">+91 99550-39090</a>
+          </div>
+          <div class="wrapper">
+            <span class="span">Email:</span>
+            <a href="mailto:info@rajveer.com" class="footer-link">info@rajveer.com</a>
+          </div>
+        </div>
+        <ul class="footer-list">
+          <li>
+            <p class="footer-list-title">Online Platform</p>
+          </li>
+          <li>
+            <a href="#" class="footer-link">About</a>
+          </li>
+          <li>
+            <a href="#" class="footer-link">Courses</a>
+          </li>
+          <li>
+            <a href="#" class="footer-link">Instructor</a>
+          </li>
+          <li>
+            <a href="#" class="footer-link">Events</a>
+          </li>
+          <li>
+            <a href="#" class="footer-link">Instructor Profile</a>
+          </li>
+          <li>
+            <a href="#" class="footer-link">Purchase Guide</a>
+          </li>
+        </ul>
+        <ul class="footer-list">
+          <li>
+            <p class="footer-list-title">Links</p>
+          </li>
+          <li>
+            <a href="#" class="footer-link">Contact Us</a>
+          </li>
+          <li>
+            <a href="#" class="footer-link">Gallery</a>
+          </li>
+          <li>
+            <a href="#" class="footer-link">News & Articles</a>
+          </li>
+          <li>
+            <a href="#" class="footer-link">FAQ's</a>
+          </li>
+          <li>
+            <a href="#" class="footer-link">Sign In/Registration</a>
+          </li>
+          <li>
+            <a href="#" class="footer-link">Coming Soon</a>
+          </li>
+        </ul>
+        <div class="footer-list">
+          <p class="footer-list-title">Contacts</p>
+          <p class="footer-list-text">
+            Enter your Email address to get the Course Completion Certification.
+          </p>
+          <form action="" class="newsletter-form" netlify>
+            <input type="email" name="email_address" placeholder="Your email" required class="input-field">
+            <button type="submit" class="btn has-before">
+              <span class="span">Subscribe</span>
+              <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon>
+            </button>
+          </form>
+          <ul class="social-list">
+            <li>
+              <a href="#" class="social-link">
+                <ion-icon name="logo-facebook"></ion-icon>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="social-link">
+                <ion-icon name="logo-linkedin"></ion-icon>
+              </a>
+            </li>
+            <li>
+              <a href="https://instagram.com/rajveer_khanvilkar">
+                <ion-icon name="logo-instagram"></ion-icon>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="social-link">
+                <ion-icon name="logo-twitter"></ion-icon>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="social-link">
+                <ion-icon name="logo-youtube"></ion-icon>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p class="copyright">
+          Copyright 2025 All Rights Reserved by <a href="#" class="copyright-link">The Innov8rs.</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+  <a href="#top" class="back-top-btn" aria-label="back top top" data-back-top-btn>
+    <ion-icon name="chevron-up" aria-hidden="true"></ion-icon>
+  </a>
+  <script src="script.js" defer></script>
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+</body>
+
+</html>
